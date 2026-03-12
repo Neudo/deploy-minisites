@@ -1,0 +1,24 @@
+name: CI/CD Deploy
+
+on:
+  push:
+    branches:
+      - main # ou master selon le nom de ta branche principale
+
+jobs:
+  deploy:
+    name: Déploiement du site
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🚚 Récupération du code
+        uses: actions/checkout@v4
+
+      - name: 📂 Déploiement via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /athle-minisites/test-deploy/
+          protocol: ftp
